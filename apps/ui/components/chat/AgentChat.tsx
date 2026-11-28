@@ -12,6 +12,7 @@ import { McpSignInBlock } from '@/components/chat/McpSignInBlock'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { ChatScreen } from '@/components/chat/ChatScreen'
 import { BudgetExhaustedNotice } from '@rerun/cloud/billing.client'
+import type { SubscriptionProvider } from '@/components/agent/ModelPickerProviders'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { ProviderErrorNotice } from '@/components/chat/ProviderErrorNotice'
 import { ComposerSubscriptionCta } from '@/components/chat/ComposerSubscriptionCta'
@@ -794,7 +795,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         return { label: ownConnection.name, provider: ownConnection.provider, onUse }
     }, [ownConnection, boxDefault, tConnections, selectModel, clearError])
     const connectProvider = useCallback(
-        (provider: 'claude' | 'codex') => {
+        (provider: SubscriptionProvider) => {
             track('connection_cta_clicked', { source: `budget_notice_${provider}` })
             addAiProvider(provider)
         },
